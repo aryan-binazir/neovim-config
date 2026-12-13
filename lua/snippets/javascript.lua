@@ -215,7 +215,7 @@ ls.add_snippets("typescript", {
 					return args[1][1]
 				end, { 1 }),
 				f(function(args)
-					return args[2][1]
+					return args[1][1]
 				end, { 2 }),
 				i(4),
 				i(5, "<div></div>"),

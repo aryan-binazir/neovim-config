@@ -137,10 +137,10 @@ ls.add_snippets("go", {
 			i(2, "T"),
 			i(3, "param"),
 			f(function(args)
-				return args[2][1]
+				return args[1][1]
 			end, { 2 }),
 			f(function(args)
-				return args[2][1]
+				return args[1][1]
 			end, { 2 }),
 			i(4),
 		})
@@ -152,7 +152,7 @@ ls.add_snippets("go", {
 			i(2, "T"),
 			i(3, "field"),
 			f(function(args)
-				return args[2][1]
+				return args[1][1]
 			end, { 2 }),
 		})
 	),
@@ -165,10 +165,10 @@ ls.add_snippets("go", {
 			i(3, "Comparable"),
 			i(4, "param"),
 			f(function(args)
-				return args[2][1]
+				return args[1][1]
 			end, { 2 }),
 			f(function(args)
-				return args[2][1]
+				return args[1][1]
 			end, { 2 }),
 			i(5),
 		})
@@ -203,7 +203,7 @@ ls.add_snippets("go", {
 				i(3, "string"),
 				i(4, "test case"),
 				f(function(args)
-					return args[2][1]:gsub(" .*", "")
+					return args[1][1]:gsub(" .*", "")
 				end, { 2 }),
 				i(5, "value"),
 				i(6, "expected"),

@@ -18,7 +18,7 @@ return {
 				vim.keymap.set(mode, l, r, opts)
 			end
 
-			map({ "n", "v" }, "<leader>hj", function()
+			map({ "n", "x" }, "<leader>hj", function()
 				if vim.wo.diff then
 					vim.cmd("normal! ]c")
 				else
@@ -26,7 +26,7 @@ return {
 				end
 			end, { desc = "jump to next hunk" })
 
-			map({ "n", "v" }, "<leader>hk", function()
+			map({ "n", "x" }, "<leader>hk", function()
 				if vim.wo.diff then
 					vim.cmd("normal! [c")
 				else
@@ -36,10 +36,10 @@ return {
 
 			-- Actions
 			-- visual mode
-			map("v", "<leader>hs", function()
+			map("x", "<leader>hs", function()
 				gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
 			end, { desc = "stage git hunk" })
-			map("v", "<leader>hr", function()
+			map("x", "<leader>hr", function()
 				gs.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
 			end, { desc = "reset git hunk" })
 			-- normal mode

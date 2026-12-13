@@ -1,6 +1,10 @@
 local M = {}
 
 local function yank_paths(paths, label)
+	if #paths == 0 then
+		print("No " .. label .. " to yank")
+		return
+	end
 	vim.fn.setreg("+", table.concat(paths, "\n"))
 	print("Yanked " .. #paths .. " " .. label)
 end
@@ -107,13 +111,13 @@ vim.keymap.set("n", "<leader>yo", function()
 	yank_paths(paths, "Oil paths")
 end, { desc = "yank all file paths in oil directory" })
 
-vim.keymap.set("v", "<leader>ys", function()
+vim.keymap.set("x", "<leader>ys", function()
 	local selection = M.selection()
 	vim.fn.setreg("+", selection.ref)
 	print("Yanked selection reference")
 end, { desc = "yank file path and line numbers (full lines)" })
 
-vim.keymap.set("v", "<leader>yc", function()
+vim.keymap.set("x", "<leader>yc", function()
 	local selection = M.selection()
 	local lines = vim.api.nvim_buf_get_lines(0, selection.start_line - 1, selection.end_line, false)
 	vim.fn.setreg("+", selection.ref .. "\n" .. table.concat(lines, "\n"))
