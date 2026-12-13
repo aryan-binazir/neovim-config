@@ -93,7 +93,9 @@ return {
 		{
 			"<leader>gs",
 			function()
-				require("telescope.builtin").git_status()
+				if not pcall(require("telescope.builtin").git_status) then
+					vim.notify("Not in a git repository", vim.log.levels.WARN)
+				end
 			end,
 			desc = "git status",
 		},
@@ -135,8 +137,10 @@ return {
 					},
 				},
 				file_ignore_patterns = {
-					"node_modules",
-					".git/",
+					"^node_modules/",
+					"/node_modules/",
+					"^%.git/",
+					"/%.git/",
 				},
 				layout_config = {
 					horizontal = {

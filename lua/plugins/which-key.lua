@@ -52,7 +52,7 @@ local approved_non_leader_mappings = {
 -- One trigger per approved prefix, so the approval tables above stay the
 -- single source of truth for what which-key reacts to.
 local function trigger_list()
-	local triggers = { { "<leader>", mode = { "n", "v" } } }
+	local triggers = { { "<leader>", mode = { "n", "x" } } }
 	local keys = {}
 	for lhs in pairs(approved_non_leader_mappings) do
 		table.insert(keys, lhs)
@@ -62,7 +62,7 @@ local function trigger_list()
 	end
 	table.sort(keys)
 	for _, lhs in ipairs(keys) do
-		table.insert(triggers, { lhs, mode = { "n", "v" } })
+		table.insert(triggers, { lhs, mode = { "n", "x" } })
 	end
 	return triggers
 end
@@ -78,7 +78,11 @@ local function approved_leader_mapping(mapping)
 		return false
 	end
 
-	local first_key = suffix:match("^<([^>]+)>") or suffix:sub(1, 1)
+	local named_key = suffix:match("^<[^>]+>")
+	local first_key = named_key and named_key:lower() or suffix:sub(1, 1)
+	if first_key == " " then
+		first_key = "<space>"
+	end
 	return approved_leader_prefixes[first_key] == true
 end
 
@@ -123,23 +127,23 @@ return {
 			{ "<leader>7", hidden = true },
 			{ "<leader>8", hidden = true },
 			{ "<leader>9", hidden = true },
-			{ "<leader>c", group = "code / ai", icon = icons.ai },
+			{ "<leader>c", group = "code / ai", icon = icons.ai, mode = { "n", "x" } },
 			{ "<leader>ca", desc = "code action", icon = icons.action },
-			{ "<leader>cc", desc = "comment for agent", icon = icons.comment, mode = { "n", "v" } },
+			{ "<leader>cc", desc = "comment for agent", icon = icons.comment, mode = { "n", "x" } },
 			{ "<leader>cl", desc = "list agent comments", icon = icons.comment },
 			{ "<leader>cs", desc = "paste comments to agent", icon = icons.send },
 			{ "<leader>cS", desc = "submit comments to agent", icon = icons.send },
-			{ "<leader>ci", desc = "reference at agent cursor", icon = icons.send, mode = { "n", "v" } },
+			{ "<leader>ci", desc = "reference at agent cursor", icon = icons.send, mode = { "n", "x" } },
 			{ "<leader>d", group = "diagnostics", icon = icons.diagnostics },
 			{ "<leader>e", desc = "diagnostic float", icon = icons.diagnostic_float },
 			{ "<leader>g", group = "git", icon = icons.git },
-			{ "<leader>h", group = "git hunks", icon = icons.git },
+			{ "<leader>h", group = "git hunks", icon = icons.git, mode = { "n", "x" } },
 			{ "<leader>m", desc = "add to harpoon", icon = icons.harpoon_add },
 			{ "<leader>q", desc = "diagnostics list", icon = icons.diagnostic_list },
 			{ "<leader>s", group = "search", icon = icons.search },
 			{ "<leader>t", group = "toggle", icon = icons.toggle },
 			{ "<leader>u", desc = "undo history", icon = icons.undo },
-			{ "<leader>y", group = "yank", icon = icons.yank },
+			{ "<leader>y", group = "yank", icon = icons.yank, mode = { "n", "x" } },
 		},
 	},
 }
